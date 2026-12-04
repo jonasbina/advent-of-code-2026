@@ -4,6 +4,7 @@ import com.jonasbina.utils.Day
 import com.jonasbina.utils.InputUtils
 import com.jonasbina.utils.Inputs
 import com.jonasbina.utils.testPrintln
+import java.math.BigInteger
 
 fun main() {
     val input = InputUtils.getDayInputText(4)
@@ -49,7 +50,6 @@ class Day04(
 
     override fun part2(test: Boolean): Any {
         val input = if (test) inputs.testInput else inputs.input
-        var sum = 0
         val barcode = input.inputLines.joinToString("")
         for (i in 1..barcode.length) {
             val currentSequence = barcode.take(i).toMutableList()
@@ -70,10 +70,9 @@ class Day04(
             }
             if (matches) {
                 testPrintln(currentSequence, test)
-                sum += i
-                break
+                return i
             }
         }
-        return sum
+        return -10101010
     }
 }
